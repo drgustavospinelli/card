@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#050913" />
+  <title>QR Card — Dr. Gustavo Guillermo Spinelli</title>
+
+  <style>
+    :root{
+      --bg0:#050913;
+      --bg1:#071a33;
+      --card:#0b1324;
+      --ink:#eaf1ff;
+      --muted:#b8c7e6;
+      --line:rgba(255,255,255,.12);
+      --accent:#2b5cff;
+      --accent2:#0d2a6b;
+
+      /* Tipografía más grande (mobile first) */
+      --fs-1: clamp(22px, 3.8vw, 42px);  /* Nombre */
+      --fs-2: clamp(16px, 3.0vw, 28px);  /* Subtítulo */
+      --fs-3: clamp(16px, 2.8vw, 22px);  /* Cuerpo */
+      --fs-4: 14px;                      /* Small */
+
+      --radius: 22px;
+      --shadow: 0 18px 55px rgba(0,0,0,.55);
+      --shadow2: 0 10px 25px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--ink);
+      background:
+        radial-gradient(900px 540px at 20% 10%, rgba(43,92,255,.20), transparent 60%),
+        radial-gradient(800px 520px at 90% 30%, rgba(43,92,255,.12), transparent 55%),
+        linear-gradient(160deg, var(--bg0), var(--bg1));
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+    }
+
+    /* Columna principal como “carta” */
+    .letter{
+      display:flex;
+      flex-direction:column;
+      min-height: 50vh;              /* vos dijiste que aumentaste el vh */
+    }
+
+    header{
+      padding:22px 20px 14px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+
+    .avatar{
+      width:92px;
+      height:92px;
+      border-radius:999px;
+      border:2px solid rgba(43,92,255,.55);
+      box-shadow: 0 10px 25px rgba(43,92,255,.18);
+      background:
+        radial-gradient(circle at 30% 30%, rgba(43,92,255,.55), rgba(13,42,107,.35) 55%, rgba(0,0,0,.25) 100%);
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      flex:0 0 auto;
+    }
+    .avatar span{
+      font-weight:800;
+      letter-spacing:.6px;
+      color:rgba(234,241,255,.88);
+      font-size:22px;
+    }
+    /* Si querés usar imagen real:
+       .avatar img{width:100%;height:100%;object-fit:cover;display:block;} */
+
+    .title{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      min-width:0;
+    }
+    .title h1{
+      margin:0;
+      font-size: var(--fs-1);
+      line-height:1.1;
+      letter-spacing:.2px;
+    }
+    .title p{
+      margin:0;
+      color:var(--muted);
+      font-size: var(--fs-2);
+      line-height:1.25;
+    }
+
+    .content{
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      flex: 1 1 auto;
+    }
+
+    /* Texto tipo carta / bloque principal */
+    .intro{
+      font-size: var(--fs-3);
+      color: var(--muted);
+      line-height:1.55;
+    }
+
+    .info{
+      line-height:1.55;
+      font-size: var(--fs-3);
+      white-space:pre-wrap;
+      padding: 4px 0;
+    }
+
+    /* Empuja botones al final */
+    .actions{
+      margin-top:auto;               /* clave */
+      display:grid;
+      gap:12px;
+      padding-top: 6px;
+    }
+
+    .btn{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      border-radius: 16px;
+      padding:16px 16px;
+      font-weight:800;
+      letter-spacing:.2px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--ink);
+      font-size: clamp(16px, 2.8vw, 18px); /* botones más grandes */
+      transition: transform .06s ease, filter .18s ease, background .18s ease;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); filter: brightness(1.06); }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(43,92,255,.95), rgba(13,42,107,.95));
+      border-color: rgba(43,92,255,.35);
+    }
+    .btn.secondary{
+      background: rgba(255,255,255,.03);
+    }
+
+    /* Columna QR (secundaria) */
+    .qrside header{
+      padding:20px 20px 12px;
+    }
+    .qrside .content{
+      padding:18px 20px 22px;
+    }
+
+    .qrbox{
+      display:grid;
+      place-items:center;
+      background: rgba(255,255,255,.03);
+      border:1px dashed rgba(255,255,255,.18);
+      border-radius: 18px;
+      padding:16px;
+      gap:12px;
+    }
+    .qrbox img{
+      width: min(290px, 78vw);
+      height:auto;
+      border-radius: 16px;
+      background:#fff;
+      padding:10px;
+      border: 2px solid rgba(43,92,255,.35);
+    }
+    .small{
+      font-size: var(--fs-4);
+      color: var(--muted);
+      margin:0;
+      text-align:center;
+      line-height:1.45;
+    }
+
+    /* Desktop */
+    @media (min-width: 900px){
+      .letter{ min-height: 32vh; }
+      header{ padding:26px 24px 16px; }
+      .content{ padding:22px 24px 26px; }
+      .avatar{ width:104px; height:104px; }
+      .card{ 
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      min-width: 40vw;   }
+    }
+  </style>
+</head>
+
+<body>
+
+    <!-- CARTA / PRESENTACIÓN -->
+    <section class="card letter">
+      <header>
+        <div class="avatar" aria-label="Foto de perfil">
+          <span>GS</span>
+        </div>
+        <div class="title">
+          <h1>Dr. Gustavo Guillermo Spinelli</h1>
+          <p>Abogado</p>
+        </div>
+      </header>
+      <div class="content">
+        <div class="info">Dr. Gustavo Guillermo Spinelli
+Abogado – Legajo N.º 13.591 – Nivel E
+Ministerio de Seguridad de CABA
+Posgrado en Terrorismo y Radicalización – Universidad de Buenos Aires (UBA)
+Diplomado en Terrorismo e Inteligencia Aplicada – (IUSE)</div>
+        <div class="actions">
+          <a class="btn primary"
+            href="https://wa.me/541135514800?text=Hola%2C%20te%20contacto%20por%20este%20medio"
+            target="_blank" rel="noopener">
+            Contactar por WhatsApp
+          </a>
+          <a class="btn secondary"
+          href="mailto:dr.gustavospinelli1292@gmail.com
+        ?subject=Contacto%20Profesional%20%E2%80%94%20Dr.%20Gustavo%20Guillermo%20Spinelli
+        &body=Buenas%2C%20te%20contacto%20por%20este%20medio.%0A%0AAtentamente%2C%0A"
+          >
+          Contactar por email
+        </a>
+        </div>
+      </div>
+    </section>
+</body>
+</html>
